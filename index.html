@@ -4,10 +4,260 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HOESS HSE Information Centre</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f8;
+      color: #202b3a;
+    }
+
+    header {
+      background: #142b46;
+      color: white;
+      text-align: center;
+      padding: 30px 18px;
+      border-bottom: 5px solid #f37335;
+    }
+
+    header h1 {
+      font-size: 25px;
+      margin: 0 0 10px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 15px;
+      color: #e0e7ef;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .intro h2 {
+      font-size: 22px;
+    }
+
+    .intro p {
+      color: #586579;
+      line-height: 1.6;
+    }
+
+    .policy {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    .policy button {
+      width: 100%;
+      padding: 20px;
+      background: white;
+      border: none;
+      text-align: left;
+      font-size: 17px;
+      font-weight: bold;
+      color: #203752;
+      cursor: pointer;
+    }
+
+    .policy button:hover {
+      background: #f7f9fc;
+    }
+
+    .policy button:focus-visible,
+    .languages a:focus-visible {
+      outline: 3px solid #f37335;
+      outline-offset: -3px;
+    }
+
+    .languages {
+      display: none;
+      padding: 5px 18px 20px;
+      border-top: 1px solid #e5e9ef;
+    }
+
+    .languages.open {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .languages a {
+      display: block;
+      text-align: center;
+      padding: 14px 8px;
+      background: #eaf0f6;
+      border-radius: 8px;
+      color: #183c62;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .languages a:hover {
+      background: #d8e6f3;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+      color: #647084;
+    }
+
+    @media (max-width: 400px) {
+      .languages.open {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+<header>
   <h1>HOESS HSE Information Centre</h1>
-  <p>Welcome to the HOESS HSE Information Centre.</p>
-  <p>HSE policies and multilingual safety information will be available here.</p>
+  <p>Health, Safety & Environment Policy Library</p>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h2>HSE Policies</h2>
+    <p>
+      Select a policy below, then choose your preferred
+      language to read the document.
+    </p>
+  </section>
+
+  <div id="policy-list"></div>
+
+</main>
+
+<footer>
+  HOESS HSE Information Centre
+  <br>
+  Safety Information for All
+</footer>
+
+<script>
+  const languages = [
+    "English",
+    "Bengali",
+    "Malay",
+    "Mandarin",
+    "Myanmar",
+    "Tamil"
+  ];
+
+  const policies = [
+    {
+      title: "Drug & Alcohol Policy",
+      files: {
+        English: "Drug & Alcohol Policy - English.pdf",
+        Bengali: "Drunk and Alcohol Policy - Bengali.pdf",
+        Malay: "Drug and Alcohol Policy - Malay.pdf",
+        Mandarin: "Drugs & Alcohol Policy - Mandarin.pdf",
+        Myanmar: "Drug & Alcohol Policy - Myanmar.pdf",
+        Tamil: "Drug & Alcohol Policy - Tamil.pdf"
+      }
+    },
+    {
+      title: "Environmental Policy",
+      files: {
+        English: "Environmental Policy - English.pdf",
+        Bengali: "Environmental Policy - Bengali.pdf",
+        Malay: "Environmental Policy - Malay.pdf",
+        Mandarin: "Environmental Policy - Mandarin.pdf",
+        Myanmar: "Environmental Policy - Myanmar.pdf",
+        Tamil: "Environmental Policy - Tamil.pdf"
+      }
+    },
+    {
+      title: "Occupational Health & Safety Policy",
+      files: Object.fromEntries(
+        languages.map(lang => [
+          lang,
+          `Occupational Health & Safety Policy - ${lang}.pdf`
+        ])
+      )
+    },
+    {
+      title: "Stop Work Policy",
+      files: Object.fromEntries(
+        languages.map(lang => [
+          lang,
+          `Stop Work Policy - ${lang}.pdf`
+        ])
+      )
+    },
+    {
+      title: "Work at Height & Fall Protection Policy",
+      files: Object.fromEntries(
+        languages.map(lang => [
+          lang,
+          `Work At Height & Fall Protection Policy - ${lang}.pdf`
+        ])
+      )
+    }
+  ];
+
+  const container = document.getElementById("policy-list");
+
+  policies.forEach((policy, index) => {
+    const card = document.createElement("section");
+    card.className = "policy";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "📄 " + policy.title + "  ▾";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "languages-" + index);
+
+    const languageBox = document.createElement("div");
+    languageBox.className = "languages";
+    languageBox.id = "languages-" + index;
+
+    languages.forEach(language => {
+      const link = document.createElement("a");
+
+      // PDFs are assumed to be in the same folder as index.html.
+      link.href = "./" + encodeURIComponent(
+        policy.files[language]
+      );
+
+      link.textContent = language;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      languageBox.appendChild(link);
+    });
+
+    button.addEventListener("click", () => {
+      const isOpen = languageBox.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    card.appendChild(button);
+    card.appendChild(languageBox);
+    container.appendChild(card);
+  });
+</script>
+
 </body>
 </html>
