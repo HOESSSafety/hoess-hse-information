@@ -217,10 +217,20 @@
     }
   ];
 
-  // Correct English PDF filenames
-policies.forEach(policy => {
-  policy.files.English = policy.title + ".pdf";
+// Exact English PDF filenames
+const englishFiles = [
+  "Drug & Alcohol Policy.pdf",
+  "Environmental Policy.pdf",
+  "Occupational Health & Safety Policy.pdf",
+  "Stop Work Policy.pdf",
+  "Work At Height and Fall Protection Policy.pdf"
+];
+
+// Update English links only
+policies.forEach((policy, index) => {
+  policy.files.English = englishFiles[index];
 });
+  
   const container = document.getElementById("policy-list");
 
   policies.forEach((policy, index) => {
