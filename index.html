@@ -217,6 +217,10 @@
     }
   ];
 
+  // Correct English PDF filenames
+policies.forEach(policy => {
+  policy.files.English = policy.title + ".pdf";
+});
   const container = document.getElementById("policy-list");
 
   policies.forEach((policy, index) => {
